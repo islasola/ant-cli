@@ -8,6 +8,7 @@ import (
 	"github.com/anthropics/ant-search/internal/extractcmd"
 	"github.com/anthropics/ant-search/internal/researchcmd"
 	"github.com/anthropics/ant-search/internal/searchcmd"
+	"github.com/anthropics/ant-search/internal/skillscmd"
 )
 
 var version = "0.1.0"
@@ -27,6 +28,7 @@ func newRootCmd() *cobra.Command {
 	cmd.AddCommand(searchcmd.NewCmd())
 	cmd.AddCommand(extractcmd.NewCmd())
 	cmd.AddCommand(researchcmd.NewCmd())
+	cmd.AddCommand(skillscmd.NewCmd())
 
 	return cmd
 }
