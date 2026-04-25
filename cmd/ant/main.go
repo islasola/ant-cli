@@ -5,6 +5,9 @@ import (
 
 	"github.com/spf13/cobra"
 	"github.com/anthropics/ant-search/internal/auth"
+	"github.com/anthropics/ant-search/internal/extractcmd"
+	"github.com/anthropics/ant-search/internal/researchcmd"
+	"github.com/anthropics/ant-search/internal/searchcmd"
 )
 
 var version = "0.1.0"
@@ -20,6 +23,10 @@ func newRootCmd() *cobra.Command {
 	authCmd := auth.NewCmd()
 	authCmd.AddCommand(auth.NewLoginCmd())
 	cmd.AddCommand(authCmd)
+
+	cmd.AddCommand(searchcmd.NewCmd())
+	cmd.AddCommand(extractcmd.NewCmd())
+	cmd.AddCommand(researchcmd.NewCmd())
 
 	return cmd
 }
