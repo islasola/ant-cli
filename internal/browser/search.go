@@ -8,7 +8,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/anthropics/ant-search/internal/output"
+	"github.com/islasola/ant-cli/internal/output"
 )
 
 var (

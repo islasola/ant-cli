@@ -8,7 +8,7 @@ import (
 
 	md "github.com/JohannesKaufmann/html-to-markdown"
 	"github.com/chromedp/chromedp"
-	"github.com/anthropics/ant-search/internal/output"
+	"github.com/islasola/ant-cli/internal/output"
 )
 
 func Extract(url string, format string) (*output.ExtractResult, error) {

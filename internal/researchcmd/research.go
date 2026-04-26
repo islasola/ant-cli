@@ -4,9 +4,9 @@ import (
 	"fmt"
 
 	"github.com/spf13/cobra"
-	"github.com/anthropics/ant-search/internal/api"
-	"github.com/anthropics/ant-search/internal/auth"
-	"github.com/anthropics/ant-search/internal/output"
+	"github.com/islasola/ant-cli/internal/api"
+	"github.com/islasola/ant-cli/internal/auth"
+	"github.com/islasola/ant-cli/internal/output"
 )
 
 var (

@@ -11,11 +11,7 @@ Extract clean markdown or text content from a URL. Uses ZhiPu Reader API when au
 
 ## Before running any command
 
-If `ant` is not found on PATH, build and install it:
-
-```bash
-cd /Volumes/CaseSensitive/projects/ant-search && make install
-```
+If `ant` is not found on PATH, invoke the [`ant-onboarding`](../ant-onboarding/SKILL.md) skill — it handles install (npx / go install / direct download), auth, and skills setup.
 
 ## When to use
 

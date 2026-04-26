@@ -1,4 +1,4 @@
-module github.com/anthropics/ant-search
+module github.com/islasola/ant-cli
 
 go 1.26
 

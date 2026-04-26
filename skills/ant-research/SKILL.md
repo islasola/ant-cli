@@ -17,11 +17,7 @@ Research **requires** a ZhiPu API key. Authenticate first:
 ant auth login
 ```
 
-If `ant` is not found on PATH:
-
-```bash
-cd /Volumes/CaseSensitive/projects/ant-search && make install
-```
+If `ant` is not found on PATH, invoke the [`ant-onboarding`](../ant-onboarding/SKILL.md) skill — it handles install (npx / go install / direct download), auth, and skills setup.
 
 ## When to use
 

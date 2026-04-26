@@ -4,11 +4,11 @@ import (
 	"os"
 
 	"github.com/spf13/cobra"
-	"github.com/anthropics/ant-search/internal/auth"
-	"github.com/anthropics/ant-search/internal/extractcmd"
-	"github.com/anthropics/ant-search/internal/researchcmd"
-	"github.com/anthropics/ant-search/internal/searchcmd"
-	"github.com/anthropics/ant-search/internal/skillscmd"
+	"github.com/islasola/ant-cli/internal/auth"
+	"github.com/islasola/ant-cli/internal/extractcmd"
+	"github.com/islasola/ant-cli/internal/researchcmd"
+	"github.com/islasola/ant-cli/internal/searchcmd"
+	"github.com/islasola/ant-cli/internal/skillscmd"
 )
 
 var version = "0.1.0"

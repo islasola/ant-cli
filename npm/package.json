@@ -1,0 +1,40 @@
+{
+  "name": "@islasola/ant-cli",
+  "version": "0.1.0",
+  "description": "Web search, content extraction, and AI-powered research from the command line. Includes Claude Code skills.",
+  "bin": {
+    "ant": "bin.js"
+  },
+  "scripts": {
+    "postinstall": "node install.js"
+  },
+  "files": [
+    "bin.js",
+    "install.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "search",
+    "scraping",
+    "extract",
+    "research",
+    "cli",
+    "claude-code",
+    "anthropic",
+    "skill"
+  ],
+  "homepage": "https://github.com/islasola/ant-cli#readme",
+  "bugs": {
+    "url": "https://github.com/islasola/ant-cli/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/islasola/ant-cli.git"
+  },
+  "license": "MIT",
+  "author": "islasola"
+}

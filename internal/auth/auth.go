@@ -6,7 +6,7 @@ import (
 	"strings"
 
 	"github.com/spf13/cobra"
-	"github.com/anthropics/ant-search/internal/config"
+	"github.com/islasola/ant-cli/internal/config"
 	"golang.org/x/term"
 )
 

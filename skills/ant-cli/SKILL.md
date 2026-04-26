@@ -17,11 +17,7 @@ Check if ant is available:
 ant --help
 ```
 
-If not found, build and install from the project:
-
-```bash
-cd /Volumes/CaseSensitive/projects/ant-search && make install
-```
+If not found, invoke the [`ant-onboarding`](../ant-onboarding/SKILL.md) skill — it handles install (npx / go install / direct download), auth, and skills setup.
 
 Authenticate (optional — enables ZhiPu API for better results):
 
