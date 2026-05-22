@@ -44,7 +44,8 @@ ant search "your query" --json
 # Extract a page.
 ant extract "https://example.com/article" --json
 
-# Deep research with citations (requires auth).
+# Deep research with citations. Uses ZhiPu API when authenticated;
+# otherwise falls back to browser search + extraction.
 ant research "your topic" --json
 ```
 
@@ -56,7 +57,7 @@ For a guided one-shot setup inside Claude Code, ask Claude to run the **`ant-onb
 |---|---|
 | `ant search` | Web search, returns titles/URLs/snippets/content |
 | `ant extract` | Pull clean markdown or text from a URL |
-| `ant research` | Multi-source AI research with inline citations |
+| `ant research` | Multi-source AI research with inline citations (falls back to browser search + extraction) |
 | `ant auth login` | Set the ZhiPu API key |
 | `ant skills install` | Copy bundled SKILL.md files into `~/.claude/skills/` |
 
