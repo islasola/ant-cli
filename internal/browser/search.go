@@ -12,9 +12,8 @@ import (
 )
 
 var (
-	titleRegex   = regexp.MustCompile(`<a[^>]*class="result__a"[^>]*>(.*?)</a>`)
+	resultRegex  = regexp.MustCompile(`<a[^>]*class="result__a"[^>]*href="([^"]*)"[^>]*>(.*?)</a>`)
 	snippetRegex = regexp.MustCompile(`<a[^>]*class="result__snippet"[^>]*>(.*?)</a>`)
-	linkRegex    = regexp.MustCompile(`href="(//duckduckgo.com/l/.*?)"`)
 	htmlTagRegex = regexp.MustCompile(`<[^>]+>`)
 )
 
@@ -75,33 +74,32 @@ func searchDuckDuckGo(query string, maxResults int) ([]output.ResultItem, error)
 }
 
 func parseDDGResults(html string, max int) []output.ResultItem {
-	titleMatches := titleRegex.FindAllStringSubmatch(html, -1)
+	resultMatches := resultRegex.FindAllStringSubmatch(html, -1)
 	snippetMatches := snippetRegex.FindAllStringSubmatch(html, -1)
-	linkMatches := linkRegex.FindAllStringSubmatch(html, -1)
 
 	limit := max
-	if len(titleMatches) < limit {
-		limit = len(titleMatches)
+	if len(resultMatches) < limit {
+		limit = len(resultMatches)
 	}
 
 	var results []output.ResultItem
 	for i := 0; i < limit; i++ {
-		title := stripHTMLTags(titleMatches[i][1])
-		snippet := ""
-		if i < len(snippetMatches) {
-			snippet = stripHTMLTags(snippetMatches[i][1])
-		}
+		rawHref := resultMatches[i][1]
+		title := stripHTMLTags(resultMatches[i][2])
+
 		link := ""
-		if i < len(linkMatches) {
-			rawLink := linkMatches[i][1]
-			if parsed, err := url.Parse(rawLink); err == nil {
-				if actual := parsed.Query().Get("uddg"); actual != "" {
-					link = actual
-				}
+		if parsed, err := url.Parse(rawHref); err == nil {
+			if actual := parsed.Query().Get("uddg"); actual != "" {
+				link = actual
 			}
 		}
 		if link == "" {
 			continue
+		}
+
+		snippet := ""
+		if i < len(snippetMatches) {
+			snippet = stripHTMLTags(snippetMatches[i][1])
 		}
 
 		results = append(results, output.ResultItem{
